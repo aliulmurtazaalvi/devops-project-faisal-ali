@@ -31,6 +31,10 @@ check:
 
 build: $(OUTPUTS)
 
+lint: node_modules
+	@npm run --silent lint
+	@echo "LINT PASSED"
+
 test: build
 	@npm test --silent
 	@echo "TEST PASSED"
@@ -38,8 +42,12 @@ test: build
 package: test
 	npm pack
 
+coverage: build
+	@mkdir -p coverage
+	@node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info
+
 serve: build ## run the site as a service (settings from the environment)
 	node tools/server.js
 
 clean:
-	rm -rf $(OUT_DIR) *.tgz
+	rm -rf $(OUT_DIR) coverage *.tgz
