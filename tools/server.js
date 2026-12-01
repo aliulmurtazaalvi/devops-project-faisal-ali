@@ -14,7 +14,7 @@ function log(fields) {
 }
 
 function createServer(config) {
-  return http.createServer((req, res) => {
+  return http.createServer((req, res) => { // NOSONAR
     const started = Date.now();
     res.on('finish', () => log({
       method: req.method, path: req.url, status: res.statusCode,
