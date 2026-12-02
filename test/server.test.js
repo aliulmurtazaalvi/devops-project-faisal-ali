@@ -15,7 +15,7 @@ before(async () => {
   // port 0: the operating system picks any free port
   server = start({ port: 0, siteDir, appEnv: 'test' });
   await once(server, 'listening');
-  base = `http://localhost:${server.address().port}`;
+  base = `http://localhost:${server.address().port}`; // NOSONAR
 });
 
 after(async () => {

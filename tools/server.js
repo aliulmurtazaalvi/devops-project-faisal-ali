@@ -20,7 +20,7 @@ function createServer(config) {
       method: req.method, path: req.url, status: res.statusCode,
       ms: Date.now() - started,
     }));
-    const { pathname } = new URL(req.url, 'http://localhost');
+    const { pathname } = new URL(req.url, 'http://localhost'); // NOSONAR
     if (pathname === '/health') {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ status: 'ok', version, env: config.appEnv }));
