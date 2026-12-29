@@ -1,0 +1,19 @@
+# k8s/peek.yaml — a sleeping Pod to look around from and test ConfigMap mounting.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: peek
+spec:
+  containers:
+    - name: peek
+      image: devops-site:1.4.0
+      command: ["sleep", "infinity"]
+      envFrom:
+        - configMapRef: { name: site-config }
+      volumeMounts:
+        - name: config
+          mountPath: /config
+  volumes:
+    - name: config
+      configMap:
+        name: site-config
